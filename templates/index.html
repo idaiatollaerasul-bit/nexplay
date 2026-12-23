@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="NEXPLAY — игровой портал: игры и свежие новости из игровой индустрии.">
+    <title>NEXPLAY — Игровой портал</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+    <a class="logo" href="#home"><span class="logo-mark">N</span>NEX<span>PLAY</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Открыть меню">☰</button>
+    <nav id="nav"><a href="#home">Главная</a><a href="#games">Игры</a><a href="#news">Новости</a><a href="#about">О проекте</a></nav>
+    <a class="top-button" href="#games">Исследовать <span>↗</span></a>
+</header>
+<main>
+<section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-content">
+        <div class="eyebrow"><span class="live-dot"></span> ТВОЙ ИГРОВОЙ МИР</div>
+        <h1>ИГРАЙ.<br><span>ОТКРЫВАЙ.</span><br>ПОБЕЖДАЙ.</h1>
+        <p>Свежие игровые новости, популярные проекты и всё, что интересно геймерам — на одной площадке.</p>
+        <div class="hero-actions"><a class="primary-button" href="#games">Смотреть игры <span>→</span></a><a class="text-button" href="#news">Последние новости</a></div>
+        <div class="hero-note"><span class="note-line"></span> NEXPLAY / GAME COMMUNITY</div>
+    </div>
+    <div class="hero-side-label">LEVEL UP YOUR WORLD</div>
+</section>
+
+<section class="section games-section" id="games">
+    <div class="section-heading"><div><div class="eyebrow">ВЫБИРАЙ СВОЁ</div><h2>Популярные <span>игры</span></h2></div><div class="section-aside">01 / КАТАЛОГ</div></div>
+    <div class="filter-row"><span>Найди игру по названию</span><input id="gameSearch" type="search" placeholder="Например, GTA 6..." aria-label="Поиск игр"></div>
+    <div class="games-grid" id="gamesGrid">
+        {% for game in games %}
+        <article class="game-card" data-search="{{ (game.name + ' ' + game.genre + ' ' + game.tag)|lower }}">
+            <div class="game-image" style="background-image: linear-gradient(180deg, transparent 25%, rgba(8,9,18,.95) 100%), url('{{ game.image }}')"><span class="game-tag">{{ game.tag }}</span></div>
+            <div class="game-info"><h3>{{ game.name }}</h3><p class="game-genre">{{ game.genre }}</p><p class="game-description">{{ game.description }}</p><div class="game-bottom"><span>{{ game.platform }}</span><span class="card-arrow">↗</span></div></div>
+        </article>
+        {% endfor %}
+    </div>
+    <p class="no-results" id="noResults" hidden>Ничего не найдено. Попробуй другое название.</p>
+</section>
+
+<section class="news-section" id="news">
+    <div class="section-heading">
+        <div><div class="eyebrow">ОБНОВЛЯЕТСЯ ИЗ ИНТЕРНЕТА</div><h2>Свежие <span>новости</span></h2></div>
+        <div class="section-aside">02 / LIVE RSS</div>
+    </div>
+    <div class="news-toolbar">
+        <span><i class="live-dot"></i> Источники: IGN, PC Gamer, Rock Paper Shotgun</span>
+        <a href="#news" onclick="window.location.reload(); return false;">Обновить страницу ↻</a>
+    </div>
+    {% if news_error %}<p class="news-status">{{ news_error }}</p>{% endif %}
+    {% if news %}
+    <div class="news-grid">
+        {% for item in news %}
+        <article class="news-card">
+            <div class="news-meta"><span>{{ item.source }}</span><time>{{ item.date }}</time></div>
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.description }}</p>
+            <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer">Читать на сайте источника <span>↗</span></a>
+        </article>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-news"><h3>Новости пока не загрузились</h3><p>Проверь интернет-соединение и обнови страницу.</p></div>
+    {% endif %}
+    <p class="news-disclaimer">Заголовки и описания загружаются из RSS-лент изданий. Полные статьи открываются на сайтах авторов.</p>
+</section>
+
+<section class="cta-section" id="about"><div class="cta-glow"></div><div class="eyebrow">WELCOME TO NEXPLAY</div><h2>ТВОЯ ИГРА.<br><span>ТВОИ ПРАВИЛА.</span></h2><p>NEXPLAY — твой личный портал в мир видеоигр.</p><a class="primary-button" href="#home">Наверх <span>↑</span></a></section>
+</main>
+<footer><a class="logo" href="#home"><span class="logo-mark">N</span>NEX<span>PLAY</span></a><p>© 2026 NEXPLAY. Фанатский игровой проект.</p><a href="#home">Наверх ↑</a></footer>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+NEXPLAY — публикация в интернете через Render
+
+1. Распакуй архив. Внутри уже лежат app.py, requirements.txt, папки static и templates.
+2. Создай аккаунт на https://github.com и новый Public repository с именем nexplay.
+3. Загрузи в корень репозитория ВСЕ файлы и папки из распакованной папки (app.py, requirements.txt, Procfile, render.yaml, static/, templates/). Не загружай внешнюю папку-обёртку.
+4. Открой https://render.com и войди через GitHub.
+5. Нажми New + → Web Service и выбери репозиторий nexplay.
+6. Укажи:
+   Build Command: pip install -r requirements.txt
+   Start Command: gunicorn app:app
+   Runtime: Python 3
+   Plan: Free (если доступен для аккаунта/региона)
+7. Нажми Deploy Web Service и дождись завершения сборки.
+8. Render покажет публичный адрес вида https://nexplay.onrender.com — открой его.
+
+Примечания:
+- Сам архив не публикует сайт автоматически: эти шаги нужны для создания публичной ссылки.
+- Бесплатный сервис может засыпать после периода бездействия, поэтому первое открытие иногда занимает до минуты.
+- RSS-новости загружаются сервером; если RSS-источник недоступен, новостей может временно быть меньше.
